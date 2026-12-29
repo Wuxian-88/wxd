@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">W × D ♡</string>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FBD5E3</item>
+        <item name="android:navigationBarColor">#FBD5E3</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/pink</item>
+    </style>
+    <color name="pink">#FBD5E3</color>
+</resources>
