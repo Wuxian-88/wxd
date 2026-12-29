@@ -1,0 +1,39 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'android-project.zip']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unpack the Android project (first run only)
+        run: |
+          if [ -f android-project.zip ]; then
+            rm -rf android
+            unzip -o android-project.zip
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git rm -q android-project.zip
+            git add -A -f android
+            git diff --cached --quiet || git commit -m "Update Android project"
+            git push
+          fi
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+      - run: gradle -p android assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v7
+        with:
+          name: WxD-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          
